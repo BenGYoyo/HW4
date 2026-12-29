@@ -2,9 +2,13 @@ package il.ac.tau.cs.software1.starfleet.model;
 
 
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.HashSet;
+import java.util.ArrayList;
+import java.util.Collections;
 
 
 public class StarfleetManager {
@@ -16,7 +20,13 @@ public class StarfleetManager {
 	 */
 	public static List<String> getShipDescriptionsSortedByFirePowerAndCommissionYear (Collection<Spaceship> fleet) {
 		// TODO (Question 4): implement
-		return null;
+		List<Spaceship> ships = new ArrayList<>(fleet);
+		List<String> shipDescriptions = new ArrayList<>();
+		Collections.sort(ships, new myShipComparator());
+		for (Spaceship ship : ships) {
+			shipDescriptions.add(ship.toString());
+		}
+		return shipDescriptions;
 	}
 
 	/**
@@ -24,9 +34,14 @@ public class StarfleetManager {
 	 */
 	public static Map<String, Integer> getInstanceNumberPerClass(Collection<Spaceship> fleet) {
 		// TODO (Question 5): implement
-		return null;
-
+		Map<String, Integer> count = new HashMap<>();
+		for (Spaceship w : fleet) {
+			count.put(w.getClass().getSimpleName(), count.getOrDefault(w.getClass().getSimpleName(), 0) + 1);
+		}
+		return count;
 	}
+
+	
 
 
 	/**
@@ -34,8 +49,11 @@ public class StarfleetManager {
 	 */
 	public static int getTotalMaintenanceCost (Collection<Spaceship> fleet) {
 		// TODO (Question 6): implement
-		return 0;
-
+		int totalMaintenanceCost = 0;
+		for (Spaceship ship : fleet) {
+			totalMaintenanceCost += ship.getAnnualMaintenanceCost();
+		}
+		return totalMaintenanceCost;
 	}
 
 
@@ -44,8 +62,16 @@ public class StarfleetManager {
 	 */
 	public static Set<String> getFleetWeaponNames(Collection<Spaceship> fleet) {
 		// TODO (Question 7): implement
-		return null;
-
+		Set<String> weaponNames = new HashSet<>();
+		for (Spaceship ship : fleet) {
+			if (ship instanceof myBattleship) {
+				for (Weapon weapon : ((myBattleship) ship).getWeapon()) {
+					// Add weapon name to the set
+					weaponNames.add(weapon.getName());
+				}
+			}
+		}
+		return weaponNames;
 	}
 
 	/*
