@@ -39,7 +39,6 @@ public abstract class myCrewMember implements CrewMember
     @Override
     public int hashCode() {
         // the hash code of the name   
-        name.hashCode();
         return name.hashCode();
     }
 }
