@@ -102,7 +102,7 @@ public class StarfleetManager {
 				}
 			}
 		}
-		return sumOfAges / numberOfOfficers;
+		return (float) sumOfAges / numberOfOfficers;
 	}
 
 	/*
@@ -111,7 +111,24 @@ public class StarfleetManager {
 	 */
 	public static Map<Officer, Spaceship> getHighestRankingOfficerPerShip(Collection<Spaceship> fleet) {
 		// TODO (Question 8): implement
-		return null;
+		Map<Officer, Spaceship> officerShipMap = new HashMap<>();
+
+		for (Spaceship ship : fleet) {
+			Officer highestRankingOfficer = null;
+			for (CrewMember crewMember : ship.getCrewMembers()) {
+				if (crewMember instanceof Officer) {
+					Officer officer = (Officer) crewMember;
+					if (highestRankingOfficer == null || officer.getRank().compareTo(highestRankingOfficer.getRank()) > 0) {
+						highestRankingOfficer = officer;
+					}
+				}
+			}
+			if (highestRankingOfficer != null) {
+				// Add the highest ranking officer and their ship to the map
+				officerShipMap.put(highestRankingOfficer, ship);
+			}
+		}
+		return officerShipMap;
 
 	}
 
@@ -123,7 +140,19 @@ public class StarfleetManager {
 	 */
 	public static List<Map.Entry<OfficerRank, Integer>> getOfficerRanksSortedByPopularity(Collection<Spaceship> fleet) {
 		// TODO (Question 9): implement
-		return null;
+		Map<OfficerRank, Integer> officerRankMap = new HashMap<>();
+
+		for (Spaceship ship : fleet) {
+			for (CrewMember crewMember : ship.getCrewMembers()) {
+				if (crewMember instanceof Officer) {
+					Officer officer = (Officer) crewMember;
+					officerRankMap.put(officer.getRank(), officerRankMap.getOrDefault(officer.getRank(), 0) + 1);
+				}
+			}
+		}
+		List<Map.Entry<OfficerRank, Integer>> entries = new ArrayList<>(officerRankMap.entrySet());
+		entries.sort(new myRankComparator());
+		return entries;
 	}
 
 }
